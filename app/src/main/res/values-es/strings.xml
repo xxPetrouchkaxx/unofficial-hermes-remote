@@ -2,7 +2,7 @@
 <resources>
     <string name="settings">Configuración del servidor</string>
     <string name="setup_title">Conéctate a tu Hermes</string>
-    <string name="setup_intro">Introduce la dirección del panel de Hermes Agent (hermes dashboard) que se ejecuta en tu propio ordenador.</string>
+    <string name="setup_intro">Introduce la dirección del panel de Hermes Agent (hermes dashboard) que se ejecuta en tu propio equipo.</string>
     <string name="setup_hint">p. ej. https://mypc.tail1234.ts.net</string>
     <string name="setup_test">Probar conexión</string>
     <string name="setup_save">Guardar y abrir</string>
@@ -15,7 +15,7 @@
     <string name="err_malformed">Esta dirección no es válida</string>
     <string name="err_port">El número de puerto no es válido</string>
     <string name="err_credentials">No incluyas usuario ni contraseña en la dirección</string>
-    <string name="err_query">Quita todo desde «?» o «#»</string>
+    <string name="err_query">Quita todo lo que va desde «?» o «#»</string>
     <string name="warn_title">Conexión sin cifrar</string>
     <string name="warn_cleartext">Vas a usar http:// con una dirección fuera de tu red doméstica o de Tailscale. Otros podrían leer tus datos de inicio de sesión y tus conversaciones. Usa HTTPS (por ejemplo, Tailscale Serve).</string>
     <string name="warn_back">Atrás</string>
@@ -28,18 +28,18 @@
     <string name="refresh">Recargar</string>
     <string name="menu_open">Abrir atajos</string>
     <string name="menu_close">Cerrar atajos</string>
-    <string name="panel_keys">Teclas (se envían al terminal del chat)</string>
+    <string name="panel_keys">Teclas (se envían a la terminal del chat)</string>
     <string name="panel_commands">Comandos (se insertan en la entrada; pulsa Enter para ejecutar)</string>
     <string name="terminal_only">Disponible en la pantalla de chat</string>
     <string name="offline_title">No se puede acceder a Hermes</string>
     <string name="offline_vpn">Si usas Tailscale u otra VPN, comprueba que esté activada.</string>
-    <string name="offline_server">Comprueba que hermes dashboard se esté ejecutando en tu ordenador.</string>
+    <string name="offline_server">Comprueba que hermes dashboard se esté ejecutando en tu equipo.</string>
     <string name="offline_address">Revisa la dirección con el botón de engranaje de la barra inferior.</string>
-    <string name="offline_retry">La página volverá sola cuando se recupere la conexión. Toca recargar para reintentar ahora.</string>
+    <string name="offline_retry">La página se recargará sola cuando vuelva la conexión. Toca Recargar para intentarlo ahora.</string>
     <string name="sc_esc">Cerrar / cancelar</string>
     <string name="sc_esc2">Interrumpir / descartar borrador</string>
     <string name="sc_ctrl_c">Interrumpir / borrar entrada</string>
-    <string name="sc_ctrl_x">Descartar elemento en cola elegido con ↑</string>
+    <string name="sc_ctrl_x">Descartar el elemento de la cola elegido con ↑</string>
     <string name="sc_tab">Completar</string>
     <string name="sc_shift_tab">Alternar YOLO</string>
     <string name="sc_alt_enter">Nueva línea</string>
