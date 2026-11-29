@@ -194,7 +194,7 @@ class MainActivity : AppCompatActivity() {
                     clearHistoryOnLoad = false
                     view?.clearHistory()
                 }
-                if (url != null && url.startsWith(serverUrl)) view?.evaluateJavascript(scrollbarDragScript, null)
+                if (url != null && url.startsWith(serverUrl)) view?.let { pageScripts.forEach { js -> it.evaluateJavascript(js, null) } }
                 updateBack()
             }
 
@@ -386,9 +386,11 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /** Lets a finger drag the terminal's scroll thumb, which the dashboard leaves untouchable. */
-    private val scrollbarDragScript by lazy {
-        assets.open("scrollbar-drag.js").bufferedReader().use { it.readText() }
+    /** Fixes injected into every dashboard page: draggable scroll thumb, IME text insertion. */
+    private val pageScripts by lazy {
+        listOf("scrollbar-drag.js", "ime-textarea-clear.js").map { name ->
+            assets.open(name).bufferedReader().use { it.readText() }
+        }
     }
 
     private val focusScript by lazy {
