@@ -194,6 +194,7 @@ class MainActivity : AppCompatActivity() {
                     clearHistoryOnLoad = false
                     view?.clearHistory()
                 }
+                if (url != null && url.startsWith(serverUrl)) view?.evaluateJavascript(scrollbarDragScript, null)
                 updateBack()
             }
 
@@ -383,6 +384,11 @@ class MainActivity : AppCompatActivity() {
             webView.dispatchKeyEvent(KeyEvent(now, now, KeyEvent.ACTION_DOWN, key, 0, item.fallbackMeta))
             webView.dispatchKeyEvent(KeyEvent(now, now, KeyEvent.ACTION_UP, key, 0, item.fallbackMeta))
         }
+    }
+
+    /** Lets a finger drag the terminal's scroll thumb, which the dashboard leaves untouchable. */
+    private val scrollbarDragScript by lazy {
+        assets.open("scrollbar-drag.js").bufferedReader().use { it.readText() }
     }
 
     private val focusScript by lazy {
