@@ -194,6 +194,7 @@ class MainActivity : AppCompatActivity() {
                     clearHistoryOnLoad = false
                     view?.clearHistory()
                 }
+                if (url != null && url.startsWith(serverUrl)) view?.let { pageScripts.forEach { js -> it.evaluateJavascript(js, null) } }
                 updateBack()
             }
 
@@ -382,6 +383,13 @@ class MainActivity : AppCompatActivity() {
             val now = android.os.SystemClock.uptimeMillis()
             webView.dispatchKeyEvent(KeyEvent(now, now, KeyEvent.ACTION_DOWN, key, 0, item.fallbackMeta))
             webView.dispatchKeyEvent(KeyEvent(now, now, KeyEvent.ACTION_UP, key, 0, item.fallbackMeta))
+        }
+    }
+
+    /** Fixes injected into every dashboard page: draggable scroll thumb, IME text insertion. */
+    private val pageScripts by lazy {
+        listOf("scrollbar-drag.js", "ime-textarea-clear.js").map { name ->
+            assets.open(name).bufferedReader().use { it.readText() }
         }
     }
 
