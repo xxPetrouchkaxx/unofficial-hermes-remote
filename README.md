@@ -4,11 +4,27 @@
 
 English | [日本語](README.ja.md)
 
-[![CI](https://github.com/yuttan/unofficial-hermes-remote/actions/workflows/ci.yml/badge.svg)](https://github.com/yuttan/unofficial-hermes-remote/actions/workflows/ci.yml) [![Latest release](https://img.shields.io/github/v/release/yuttan/unofficial-hermes-remote)](https://github.com/yuttan/unofficial-hermes-remote/releases/latest)
+[![CI](https://github.com/xxPetrouchkaxx/unofficial-hermes-remote/actions/workflows/ci.yml/badge.svg)](https://github.com/xxPetrouchkaxx/unofficial-hermes-remote/actions/workflows/ci.yml) [![Latest release](https://img.shields.io/github/v/release/xxPetrouchkaxx/unofficial-hermes-remote)](https://github.com/xxPetrouchkaxx/unofficial-hermes-remote/releases/latest)
 
 A full-screen Android client for the web dashboard (`hermes dashboard`) of a [Hermes Agent](https://github.com/NousResearch/hermes-agent) that you run on your own computer. Android 7.0 or later. The UI follows the device language: English, Japanese, German, Spanish, French, Italian, Portuguese, Russian, Chinese (Simplified / Traditional), Korean and Indonesian (English for any other language). On the home screen the app is shown as "Hermes Remote".
 
 > This is an **unofficial** app made by an individual. It is not affiliated with or endorsed by Nous Research.
+
+## Why not just open the dashboard in a browser?
+It is the same dashboard, and nothing extra is installed on your computer. The app only fixes what is awkward on a phone:
+
+| | In a mobile browser | In this app |
+|---|---|---|
+| Esc, Ctrl+C, Tab, arrows, PgUp… in Chat | A phone keyboard has no such keys | One-tap shortcut panel, plus buttons for /new /stop /model… |
+| Inserting Japanese text in the middle of the prompt | Can come out scrambled (seen with Gboard) | Fixed |
+| Dragging the terminal's scroll bar | Does not work by touch | Works |
+| Long agent runs | The screen goes to sleep | Stays on while Chat is open |
+| Screen space | Address bar and tabs | Full screen, own icon |
+| Connection drops | Blank or error page | Status antenna, help page, comes back by itself |
+| Chat session list | Scheduled (cron) runs pile up | They are hidden |
+| After Android kills the app | Not applicable | Re-attaches to the same chat terminal instead of opening an empty session (within ~30 min) |
+
+Trade-offs: Android only, installed from an APK (not the Play Store), unofficial, and it depends on how the dashboard is built, so a Hermes update can break a shortcut. The "browser" column describes the dashboard's own behaviour (the app shows the same page); not every row was re-tested in every browser.
 
 ## Features
 - The dashboard in full screen, including the Chat tab (the real Hermes TUI)
@@ -20,7 +36,7 @@ A full-screen Android client for the web dashboard (`hermes dashboard`) of a [He
 - The screen does not go to sleep while Chat is open and connected
 
 ## Install
-1. Download the latest `hermes-remote-<version>.apk` from [Releases](https://github.com/yuttan/unofficial-hermes-remote/releases) on your phone
+1. Download the latest `hermes-remote-<version>.apk` from [Releases](https://github.com/xxPetrouchkaxx/unofficial-hermes-remote/releases) on your phone
 2. Open it and install (allow "install unknown apps" for your browser if asked)
 3. On first launch enter your dashboard address → **Test connection** → **Save and open**
 
@@ -83,7 +99,7 @@ HR_KEYSTORE=/path/release.jks HR_KEYSTORE_PASSWORD=... HR_KEY_ALIAS=... HR_KEY_P
 ```
 Losing the key means existing users can no longer update. Keep a backup.
 
-Translations live in `app/src/main/res/values*/strings.xml` (English in `values`). Languages other than English and Japanese were machine-translated; corrections and new languages are welcome as pull requests ([help wanted](https://github.com/yuttan/unofficial-hermes-remote/issues/6)). `TranslationsTest` fails if a language misses or adds a string.
+Translations live in `app/src/main/res/values*/strings.xml` (English in `values`). Languages other than English and Japanese were machine-translated; corrections and new languages are welcome as pull requests ([help wanted](https://github.com/xxPetrouchkaxx/unofficial-hermes-remote/issues/6)). `TranslationsTest` fails if a language misses or adds a string.
 
 The launcher icon is generated from the Hermes Agent artwork by `python tools/make_icon.py` (amber dot-matrix "terminal" rendering).
 
@@ -91,6 +107,7 @@ The launcher icon is generated from the Hermes Agent artwork by `python tools/ma
 Chat shortcuts are sent as raw bytes through the IME fallback (`compositionend`) of the dashboard's xterm.js terminal (`assets/terminal-send.js`). A Hermes update that changes this part of the dashboard may break them.
 
 ## Changelog
+- 2.5.1: Follows the GitHub account rename (now `xxPetrouchkaxx`; old links redirect). **2.5.0 and older cannot see updates after the rename: install 2.5.1 once by hand.** New README section on how the app differs from opening the dashboard in a browser
 - 2.5.0: In-app updates from GitHub Releases: "Check for updates" in the gear screen, and an automatic check once a day (can be switched off). The download is checked against the published SHA-256 before Android's installer opens. Needs the "install unknown apps" permission; Android's Advanced Protection blocks that
 - 2.4.2: The session list in Chat's "Model & tools" panel no longer shows scheduled (cron) runs
 - 2.4.1: The terminal's scroll thumb can be dragged by touch again. Inserting Japanese (IME) text in the middle of the prompt, after moving the cursor with the keyboard's arrow keys, no longer scrambles the text

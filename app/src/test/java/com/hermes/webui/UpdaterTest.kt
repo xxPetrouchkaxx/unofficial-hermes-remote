@@ -10,8 +10,8 @@ import org.robolectric.annotation.Config
 @Config(sdk = [28])
 class UpdaterTest {
     private fun json(tag: String = "v2.5.0", draft: Boolean = false, pre: Boolean = false,
-                     apk: String = "https://github.com/yuttan/unofficial-hermes-remote/releases/download/v2.5.0/hermes-remote-2.5.0.apk",
-                     sha: String = "https://github.com/yuttan/unofficial-hermes-remote/releases/download/v2.5.0/hermes-remote-2.5.0.apk.sha256",
+                     apk: String = "https://github.com/xxPetrouchkaxx/unofficial-hermes-remote/releases/download/v2.5.0/hermes-remote-2.5.0.apk",
+                     sha: String = "https://github.com/xxPetrouchkaxx/unofficial-hermes-remote/releases/download/v2.5.0/hermes-remote-2.5.0.apk.sha256",
                      apkName: String = "hermes-remote-2.5.0.apk") = """
         {"tag_name":"$tag","draft":$draft,"prerelease":$pre,"assets":[
           {"name":"$apkName","browser_download_url":"$apk"},
@@ -60,9 +60,17 @@ class UpdaterTest {
         assertNull(Updater.parseRelease("not json"))
     }
 
+    @Test fun renamedOwnerIsStillTrusted() {
+        // After the account rename GitHub serves the new owner in every asset URL; an old owner must keep working too.
+        for (owner in listOf("xxPetrouchkaxx", "yuttan", "someone-new")) {
+            val base = "https://github.com/$owner/unofficial-hermes-remote/releases/download/v2.5.0"
+            assertNotNull(owner, Updater.parseRelease(json(apk = "$base/hermes-remote-2.5.0.apk", sha = "$base/hermes-remote-2.5.0.apk.sha256")))
+        }
+    }
+
     @Test fun downloadsOutsideTheProjectAreRefused() {
         assertNull(Updater.parseRelease(json(apk = "https://evil.example/hermes-remote-2.5.0.apk")))
-        assertNull(Updater.parseRelease(json(apk = "http://github.com/yuttan/unofficial-hermes-remote/releases/download/v2.5.0/hermes-remote-2.5.0.apk")))
+        assertNull(Updater.parseRelease(json(apk = "http://github.com/xxPetrouchkaxx/unofficial-hermes-remote/releases/download/v2.5.0/hermes-remote-2.5.0.apk")))
         assertNull(Updater.parseRelease(json(sha = "https://github.com/someone/else/releases/download/v2.5.0/hermes-remote-2.5.0.apk.sha256")))
         assertNull(Updater.parseRelease(json(apk = "https://github.com.evil.example/yuttan/unofficial-hermes-remote/releases/download/v2.5.0/hermes-remote-2.5.0.apk")))
         // Debug builds pointed at a local test server skip the host check.
