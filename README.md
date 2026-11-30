@@ -107,6 +107,7 @@ The launcher icon is generated from the Hermes Agent artwork by `python tools/ma
 Chat shortcuts are sent as raw bytes through the IME fallback (`compositionend`) of the dashboard's xterm.js terminal (`assets/terminal-send.js`). A Hermes update that changes this part of the dashboard may break them.
 
 ## Changelog
+- 2.5.2: Opens on the Sessions page's History tab at launch (opening Chat created an empty session every time)
 - 2.5.1: Follows the GitHub account rename (now `xxPetrouchkaxx`; old links redirect). **2.5.0 and older cannot see updates after the rename: install 2.5.1 once by hand.** New README section on how the app differs from opening the dashboard in a browser
 - 2.5.0: In-app updates from GitHub Releases: "Check for updates" in the gear screen, and an automatic check once a day (can be switched off). The download is checked against the published SHA-256 before Android's installer opens. Needs the "install unknown apps" permission; Android's Advanced Protection blocks that
 - 2.4.2: The session list in Chat's "Model & tools" panel no longer shows scheduled (cron) runs
