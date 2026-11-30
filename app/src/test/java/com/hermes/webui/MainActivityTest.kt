@@ -58,7 +58,7 @@ class MainActivityTest {
     @Test fun loadsSavedServer() {
         val c = launch()
         assertEquals(url, c.get().serverUrl)
-        assertEquals(url, c.get().findViewById<WebView>(R.id.webview).url)
+        assertEquals(url + MainActivity.START_PATH, c.get().findViewById<WebView>(R.id.webview).url)
         c.pause().stop().destroy()
     }
 
@@ -151,7 +151,7 @@ class MainActivityTest {
         c.resume()
         idle()
         assertEquals("https://pc.tail1.ts.net", a.serverUrl)
-        assertEquals("https://pc.tail1.ts.net", a.findViewById<WebView>(R.id.webview).url)
+        assertEquals("https://pc.tail1.ts.net" + MainActivity.START_PATH, a.findViewById<WebView>(R.id.webview).url)
         c.pause().stop().destroy()
     }
 

@@ -44,6 +44,8 @@ import java.util.concurrent.Executors
 class MainActivity : AppCompatActivity() {
 
     companion object {
+        /** Where the app opens the dashboard: Sessions, with a marker that start-on-history.js turns into the History tab. */
+        const val START_PATH = "/sessions?hr=history"
         private const val POLL_MS = 15_000L
         private const val NETWORK_DEBOUNCE_MS = 1_000L
         private const val UPDATE_CHECK_DELAY_MS = 5_000L
@@ -81,7 +83,9 @@ class MainActivity : AppCompatActivity() {
     private fun loadServer() {
         pageLoading = true
         loadStartedAt = android.os.SystemClock.uptimeMillis()
-        webView.loadUrl(serverUrl)
+        // Start on the Sessions page's History tab (start-on-history.js reads the marker). Opening Chat here would
+        // create an empty session on every launch.
+        webView.loadUrl(serverUrl + START_PATH)
     }
 
     /**
@@ -395,7 +399,7 @@ class MainActivity : AppCompatActivity() {
 
     /** Fixes injected into every dashboard page: draggable scroll thumb, IME text insertion, no cron runs in the chat session list. */
     private val pageScripts by lazy {
-        listOf("scrollbar-drag.js", "ime-textarea-clear.js", "hide-cron-sessions.js").map { name ->
+        listOf("scrollbar-drag.js", "ime-textarea-clear.js", "hide-cron-sessions.js", "start-on-history.js").map { name ->
             assets.open(name).bufferedReader().use { it.readText() }
         }
     }
