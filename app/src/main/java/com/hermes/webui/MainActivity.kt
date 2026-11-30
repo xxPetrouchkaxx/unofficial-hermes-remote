@@ -386,9 +386,9 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /** Fixes injected into every dashboard page: draggable scroll thumb, IME text insertion. */
+    /** Fixes injected into every dashboard page: draggable scroll thumb, IME text insertion, no cron runs in the chat session list. */
     private val pageScripts by lazy {
-        listOf("scrollbar-drag.js", "ime-textarea-clear.js").map { name ->
+        listOf("scrollbar-drag.js", "ime-textarea-clear.js", "hide-cron-sessions.js").map { name ->
             assets.open(name).bufferedReader().use { it.readText() }
         }
     }
