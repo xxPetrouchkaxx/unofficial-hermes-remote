@@ -78,6 +78,40 @@
             android:textSize="14sp" />
 
         <TextView
+            android:id="@+id/tv_version"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:textColor="#FFDDDDDD"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/btn_update"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/update_check"
+            android:textColor="#FFFFAC02" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/sw_update_auto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:minHeight="48dp"
+            android:text="@string/update_auto"
+            android:textColor="#FFDDDDDD"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tv_update_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#FF9A9AA0"
+            android:textSize="14sp" />
+
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"

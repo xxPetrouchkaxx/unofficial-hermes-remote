@@ -24,7 +24,7 @@ A full-screen Android client for the web dashboard (`hermes dashboard`) of a [He
 2. Open it and install (allow "install unknown apps" for your browser if asked)
 3. On first launch enter your dashboard address → **Test connection** → **Save and open**
 
-To update, install the newer APK over the old one; you stay signed in.
+To update, open the gear screen (server settings) and tap **Check for updates**, or just wait: the app looks for a new release once a day and asks before downloading. You can also install the newer APK over the old one yourself; either way you stay signed in.
 Add this repository to [Obtainium](https://github.com/ImranR98/Obtainium) to be notified of new releases.
 
 ## Server setup (the computer running Hermes)
@@ -65,7 +65,8 @@ See the Authentication and Public URL sections of the official Hermes "Web Dashb
 - Saving an `http://` address outside your home network, Tailscale or `localhost` shows a warning first
 - Addresses with a user name, password, or anything after `?` / `#` are rejected
 - The login cookie and the saved address stay on the device: they are excluded from cloud backup and device-to-device transfer
-- The only permissions are Internet and network state
+- The only permissions are Internet, network state and "install unknown apps" (asked only when you accept an update)
+- The update check asks `api.github.com` for this project's latest release (no account, nothing about you is sent) and can be switched off in the gear screen. A downloaded APK must match the SHA-256 published with the release, and Android installs it only if it is signed with the same key as the installed app. If Android's Advanced Protection is on, Android refuses installs from outside the Play Store and the in-app update cannot work; install the APK by hand after turning it off, or with adb
 
 ## For developers
 JDK 17 and Android SDK 34 are required. Put `sdk.dir=...` in `local.properties`. For your own builds you can also add `hermes.url=<address>` to pre-fill the first-run screen (it is never committed).

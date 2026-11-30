@@ -66,4 +66,16 @@
     <string name="cmd_status">Status</string>
     <string name="cmd_sessions">Sessões</string>
     <string name="cmd_help">Ajuda</string>
+    <string name="update_title">Atualização disponível</string>
+    <string name="update_message">A versão %1$s está disponível (você tem a %2$s). Baixá-la do GitHub e instalá-la?</string>
+    <string name="update_download">Baixar</string>
+    <string name="update_later">Mais tarde</string>
+    <string name="update_downloading">Baixando… %1$d%%</string>
+    <string name="update_permission">Para instalar atualizações, permita que este app instale aplicativos na próxima tela e verifique as atualizações novamente. Se a opção estiver esmaecida, a Proteção avançada do Android pode estar bloqueando.</string>
+    <string name="update_err_network">Não foi possível acessar o GitHub. Tente novamente mais tarde.</string>
+    <string name="update_err_verify">O download não correspondia à sua soma de verificação e foi descartado.</string>
+    <string name="update_check">Verificar atualizações</string>
+    <string name="update_uptodate">Você está atualizado (versão %1$s).</string>
+    <string name="update_auto">Verificar atualizações automaticamente (uma vez por dia)</string>
+    <string name="update_version">Versão %1$s</string>
 </resources>

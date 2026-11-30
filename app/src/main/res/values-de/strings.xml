@@ -66,4 +66,16 @@
     <string name="cmd_status">Status</string>
     <string name="cmd_sessions">Sitzungen</string>
     <string name="cmd_help">Hilfe</string>
+    <string name="update_title">Update verfügbar</string>
+    <string name="update_message">Version %1$s ist verfügbar (installiert: %2$s). Von GitHub herunterladen und installieren?</string>
+    <string name="update_download">Herunterladen</string>
+    <string name="update_later">Später</string>
+    <string name="update_downloading">Wird heruntergeladen… %1$d%%</string>
+    <string name="update_permission">Um Updates zu installieren, erlaube dieser App auf dem nächsten Bildschirm das Installieren von Apps und suche dann erneut nach Updates. Ist der Schalter ausgegraut, blockiert möglicherweise der erweiterte Schutz von Android die Installation.</string>
+    <string name="update_err_network">GitHub ist nicht erreichbar. Versuche es später erneut.</string>
+    <string name="update_err_verify">Der Download stimmte nicht mit seiner Prüfsumme überein und wurde verworfen.</string>
+    <string name="update_check">Nach Updates suchen</string>
+    <string name="update_uptodate">Du bist auf dem neuesten Stand (Version %1$s).</string>
+    <string name="update_auto">Automatisch nach Updates suchen (einmal täglich)</string>
+    <string name="update_version">Version %1$s</string>
 </resources>

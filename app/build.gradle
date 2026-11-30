@@ -11,6 +11,9 @@ if (localFile.exists()) localFile.withInputStream { localProps.load(it) }
 def hermesUrl = (project.findProperty('hermes.url') ?: localProps.getProperty('hermes.url') ?: '')
 // Release signing comes from the environment only, so no key material lives in the repo.
 def releaseStore = System.getenv('HR_KEYSTORE')
+// Where the in-app updater looks for releases. Only debug builds may point it at a test server (-Pupdate.url=...).
+def defaultUpdateUrl = 'https://api.github.com/repos/yuttan/unofficial-hermes-remote/releases/latest'
+def debugUpdateUrl = (project.findProperty('update.url') ?: defaultUpdateUrl)
 
 android {
     namespace 'com.hermes.webui'
@@ -45,10 +48,12 @@ android {
 
     buildTypes {
         debug {
+            buildConfigField "String", "UPDATE_URL", "\"${debugUpdateUrl}\""
             // Installs next to the release build (different signing key), so it can be inspected on a real device.
             applicationIdSuffix '.debug'
         }
         release {
+            buildConfigField "String", "UPDATE_URL", "\"${defaultUpdateUrl}\""
             if (releaseStore) signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'

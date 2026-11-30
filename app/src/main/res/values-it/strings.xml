@@ -66,4 +66,16 @@
     <string name="cmd_status">Stato</string>
     <string name="cmd_sessions">Sessioni</string>
     <string name="cmd_help">Aiuto</string>
+    <string name="update_title">Aggiornamento disponibile</string>
+    <string name="update_message">La versione %1$s è disponibile (hai la %2$s). Scaricarla da GitHub e installarla?</string>
+    <string name="update_download">Scarica</string>
+    <string name="update_later">Più tardi</string>
+    <string name="update_downloading">Download in corso… %1$d%%</string>
+    <string name="update_permission">Per installare gli aggiornamenti, consenti a questa app di installare app nella schermata successiva, poi cerca di nuovo gli aggiornamenti. Se l\'interruttore è disattivato, potrebbe essere bloccato dalla Protezione avanzata di Android.</string>
+    <string name="update_err_network">Impossibile raggiungere GitHub. Riprova più tardi.</string>
+    <string name="update_err_verify">Il download non corrispondeva al suo checksum ed è stato scartato.</string>
+    <string name="update_check">Cerca aggiornamenti</string>
+    <string name="update_uptodate">Sei aggiornato (versione %1$s).</string>
+    <string name="update_auto">Cerca aggiornamenti automaticamente (una volta al giorno)</string>
+    <string name="update_version">Versione %1$s</string>
 </resources>

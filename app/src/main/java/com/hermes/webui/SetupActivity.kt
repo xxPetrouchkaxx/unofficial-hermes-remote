@@ -32,6 +32,7 @@ class SetupActivity : AppCompatActivity() {
 
     private lateinit var input: EditText
     private lateinit var status: TextView
+    private lateinit var update: UpdateFlow
     private val main = Handler(Looper.getMainLooper())
     private val ownExecutor: ExecutorService = Executors.newSingleThreadExecutor()
     private val executor: Executor get() = testExecutor ?: ownExecutor
@@ -60,6 +61,17 @@ class SetupActivity : AppCompatActivity() {
         }
         findViewById<Button>(R.id.btn_test).setOnClickListener { test() }
         findViewById<Button>(R.id.btn_save).setOnClickListener { save() }
+
+        update = UpdateFlow(this, executor)
+        val updateStatus = findViewById<TextView>(R.id.tv_update_status)
+        findViewById<TextView>(R.id.tv_version).text = getString(R.string.update_version, BuildConfig.VERSION_NAME)
+        findViewById<androidx.appcompat.widget.SwitchCompat>(R.id.sw_update_auto).apply {
+            isChecked = UpdateFlow.autoEnabled(this@SetupActivity)
+            setOnCheckedChangeListener { _, on -> UpdateFlow.setAutoEnabled(this@SetupActivity, on) }
+        }
+        findViewById<Button>(R.id.btn_update).setOnClickListener {
+            update.check(manual = true) { updateStatus.text = it }
+        }
     }
 
     private fun parsed(): ServerUrl.Result.Ok? = when (val r = ServerUrl.parse(input.text.toString())) {
@@ -122,6 +134,7 @@ class SetupActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         destroyed = true
+        update.dismiss()
         main.removeCallbacksAndMessages(null)
         ownExecutor.shutdownNow()
         super.onDestroy()

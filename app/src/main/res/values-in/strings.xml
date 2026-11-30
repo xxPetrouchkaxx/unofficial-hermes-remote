@@ -66,4 +66,16 @@
     <string name="cmd_status">Status</string>
     <string name="cmd_sessions">Sesi</string>
     <string name="cmd_help">Bantuan</string>
+    <string name="update_title">Pembaruan tersedia</string>
+    <string name="update_message">Versi %1$s tersedia (Anda memakai %2$s). Unduh dari GitHub dan pasang?</string>
+    <string name="update_download">Unduh</string>
+    <string name="update_later">Nanti</string>
+    <string name="update_downloading">Mengunduh… %1$d%%</string>
+    <string name="update_permission">Untuk memasang pembaruan, izinkan aplikasi ini memasang aplikasi pada layar berikutnya, lalu periksa pembaruan lagi. Jika sakelarnya tampak abu-abu, Perlindungan Lanjutan Android mungkin memblokirnya.</string>
+    <string name="update_err_network">Tidak dapat menghubungi GitHub. Coba lagi nanti.</string>
+    <string name="update_err_verify">Unduhan tidak cocok dengan checksum-nya dan dibuang.</string>
+    <string name="update_check">Periksa pembaruan</string>
+    <string name="update_uptodate">Aplikasi sudah yang terbaru (versi %1$s).</string>
+    <string name="update_auto">Periksa pembaruan otomatis (sekali sehari)</string>
+    <string name="update_version">Versi %1$s</string>
 </resources>
