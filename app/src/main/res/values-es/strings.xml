@@ -66,4 +66,16 @@
     <string name="cmd_status">Estado</string>
     <string name="cmd_sessions">Sesiones</string>
     <string name="cmd_help">Ayuda</string>
+    <string name="update_title">Actualización disponible</string>
+    <string name="update_message">La versión %1$s está lista (tienes la %2$s). ¿Descargarla desde GitHub e instalarla?</string>
+    <string name="update_download">Descargar</string>
+    <string name="update_later">Más tarde</string>
+    <string name="update_downloading">Descargando… %1$d%%</string>
+    <string name="update_permission">Para instalar actualizaciones, permite que esta app instale aplicaciones en la siguiente pantalla y vuelve a buscar actualizaciones. Si el interruptor aparece atenuado, puede que la Protección avanzada de Android lo esté bloqueando.</string>
+    <string name="update_err_network">No se pudo conectar con GitHub. Inténtalo de nuevo más tarde.</string>
+    <string name="update_err_verify">La descarga no coincidía con su suma de comprobación y se descartó.</string>
+    <string name="update_check">Buscar actualizaciones</string>
+    <string name="update_uptodate">Estás al día (versión %1$s).</string>
+    <string name="update_auto">Buscar actualizaciones automáticamente (una vez al día)</string>
+    <string name="update_version">Versión %1$s</string>
 </resources>

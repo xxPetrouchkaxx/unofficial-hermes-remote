@@ -66,4 +66,16 @@
     <string name="cmd_status">Статус</string>
     <string name="cmd_sessions">Сессии</string>
     <string name="cmd_help">Справка</string>
+    <string name="update_title">Доступно обновление</string>
+    <string name="update_message">Доступна версия %1$s (у вас %2$s). Скачать её с GitHub и установить?</string>
+    <string name="update_download">Скачать</string>
+    <string name="update_later">Позже</string>
+    <string name="update_downloading">Загрузка… %1$d%%</string>
+    <string name="update_permission">Чтобы устанавливать обновления, на следующем экране разрешите этому приложению устанавливать приложения, затем проверьте обновления снова. Если переключатель неактивен, возможно, установку блокирует расширенная защита Android.</string>
+    <string name="update_err_network">Не удалось связаться с GitHub. Повторите попытку позже.</string>
+    <string name="update_err_verify">Загруженный файл не совпал с контрольной суммой и был удалён.</string>
+    <string name="update_check">Проверить обновления</string>
+    <string name="update_uptodate">У вас последняя версия (%1$s).</string>
+    <string name="update_auto">Проверять обновления автоматически (раз в день)</string>
+    <string name="update_version">Версия %1$s</string>
 </resources>

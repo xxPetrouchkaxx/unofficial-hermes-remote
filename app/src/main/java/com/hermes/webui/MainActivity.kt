@@ -46,6 +46,7 @@ class MainActivity : AppCompatActivity() {
     companion object {
         private const val POLL_MS = 15_000L
         private const val NETWORK_DEBOUNCE_MS = 1_000L
+        private const val UPDATE_CHECK_DELAY_MS = 5_000L
         /** A server load still pending this long while /api/status fails is treated as down. */
         @VisibleForTesting internal const val HANG_MS = 10_000L
         private val COLOR_CONNECTED = Color.parseColor("#34C759")
@@ -67,6 +68,7 @@ class MainActivity : AppCompatActivity() {
     private var ready = false
     private var clearHistoryOnLoad = false
     private lateinit var tokenKeeper: PtyTokenKeeper
+    private lateinit var updateFlow: UpdateFlow
     /**
      * A main-frame load we asked for has not finished yet. Tracked from our own loadUrl/reload
      * calls because the WebView reports onPageStarted only once a response arrives, so a
@@ -228,6 +230,11 @@ class MainActivity : AppCompatActivity() {
 
         showState(ConnectionState.CHECKING)
         loadServer()
+
+        // Leftovers of an earlier update download; then, once the page is on its way, look for a new release.
+        UpdateFlow.updatesDir(this).listFiles()?.forEach { it.delete() }
+        updateFlow = UpdateFlow(this, executor)
+        main.postDelayed({ if (!destroyed) updateFlow.autoCheck() }, UPDATE_CHECK_DELAY_MS)
 
         connectivity = getSystemService(ConnectivityManager::class.java)
         try {
@@ -466,6 +473,7 @@ class MainActivity : AppCompatActivity() {
             ownExecutor.shutdownNow()
             return super.onDestroy()
         }
+        updateFlow.dismiss()
         main.removeCallbacksAndMessages(null)
         pulse?.cancel()
         try { connectivity?.unregisterNetworkCallback(networkCallback) } catch (e: RuntimeException) { }

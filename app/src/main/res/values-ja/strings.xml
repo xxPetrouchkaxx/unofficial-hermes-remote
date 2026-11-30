@@ -66,4 +66,16 @@
     <string name="cmd_status">状態</string>
     <string name="cmd_sessions">履歴</string>
     <string name="cmd_help">ヘルプ</string>
+    <string name="update_title">アップデートがあります</string>
+    <string name="update_message">バージョン %1$s を利用できます（現在 %2$s）。GitHub からダウンロードしてインストールしますか？</string>
+    <string name="update_download">ダウンロード</string>
+    <string name="update_later">あとで</string>
+    <string name="update_downloading">ダウンロード中… %1$d%%</string>
+    <string name="update_permission">アップデートをインストールするには、次の画面でこのアプリにアプリのインストールを許可し、もう一度アップデートを確認してください。スイッチが灰色で押せない場合は、Android の「高度な保護機能」が止めている可能性があります。</string>
+    <string name="update_err_network">GitHub に接続できませんでした。しばらくしてからもう一度お試しください。</string>
+    <string name="update_err_verify">ダウンロードしたファイルがチェックサムと一致しなかったため、破棄しました。</string>
+    <string name="update_check">アップデートを確認</string>
+    <string name="update_uptodate">最新バージョンです（バージョン %1$s）。</string>
+    <string name="update_auto">アップデートを自動で確認する（1日1回）</string>
+    <string name="update_version">バージョン %1$s</string>
 </resources>

@@ -66,4 +66,16 @@
     <string name="cmd_status">狀態</string>
     <string name="cmd_sessions">工作階段</string>
     <string name="cmd_help">說明</string>
+    <string name="update_title">有可用更新</string>
+    <string name="update_message">版本 %1$s 已發布（目前為 %2$s）。要從 GitHub 下載並安裝嗎？</string>
+    <string name="update_download">下載</string>
+    <string name="update_later">稍後</string>
+    <string name="update_downloading">正在下載… %1$d%%</string>
+    <string name="update_permission">要安裝更新，請在下一個畫面允許此應用程式安裝應用程式，然後再次檢查更新。如果開關是灰色的，可能是 Android 的「進階保護」功能阻止了安裝。</string>
+    <string name="update_err_network">無法連線到 GitHub，請稍後再試。</string>
+    <string name="update_err_verify">下載的檔案與檢查碼不符，已被捨棄。</string>
+    <string name="update_check">檢查更新</string>
+    <string name="update_uptodate">已是最新版本（版本 %1$s）。</string>
+    <string name="update_auto">自動檢查更新（每天一次）</string>
+    <string name="update_version">版本 %1$s</string>
 </resources>

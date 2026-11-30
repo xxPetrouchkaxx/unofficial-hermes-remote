@@ -66,4 +66,16 @@
     <string name="cmd_status">État</string>
     <string name="cmd_sessions">Sessions</string>
     <string name="cmd_help">Aide</string>
+    <string name="update_title">Mise à jour disponible</string>
+    <string name="update_message">La version %1$s est disponible (vous avez la %2$s). La télécharger depuis GitHub et l\'installer ?</string>
+    <string name="update_download">Télécharger</string>
+    <string name="update_later">Plus tard</string>
+    <string name="update_downloading">Téléchargement… %1$d%%</string>
+    <string name="update_permission">Pour installer les mises à jour, autorisez cette application à installer des applications sur l\'écran suivant, puis recherchez à nouveau les mises à jour. Si l\'interrupteur est grisé, la Protection avancée d\'Android le bloque peut-être.</string>
+    <string name="update_err_network">Impossible de joindre GitHub. Réessayez plus tard.</string>
+    <string name="update_err_verify">Le téléchargement ne correspondait pas à sa somme de contrôle et a été supprimé.</string>
+    <string name="update_check">Rechercher des mises à jour</string>
+    <string name="update_uptodate">Vous êtes à jour (version %1$s).</string>
+    <string name="update_auto">Rechercher automatiquement les mises à jour (une fois par jour)</string>
+    <string name="update_version">Version %1$s</string>
 </resources>
