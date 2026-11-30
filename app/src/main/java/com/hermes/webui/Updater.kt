@@ -13,8 +13,9 @@ import org.json.JSONObject
  * itself refuses an update that is not signed with the installed app's key.
  */
 object Updater {
-    const val DEFAULT_API_URL = "https://api.github.com/repos/yuttan/unofficial-hermes-remote/releases/latest"
-    private const val TRUSTED_PATH = "/yuttan/unofficial-hermes-remote/releases/download/"
+    const val DEFAULT_API_URL = "https://api.github.com/repos/xxPetrouchkaxx/unofficial-hermes-remote/releases/latest"
+    /** The owner is not pinned: GitHub accounts get renamed, and the release info itself comes from this repository's API. */
+    private val TRUSTED_PATH = Regex("^/[^/]+/unofficial-hermes-remote/releases/download/")
     private const val MAX_JSON_BYTES = 1_000_000
     private const val MAX_APK_BYTES = 100L * 1024 * 1024
 
@@ -47,7 +48,7 @@ object Updater {
     /** Only the project's own release downloads are accepted when [restrictHosts] (always, in release builds). */
     fun isTrustedAssetUrl(url: String): Boolean = try {
         val u = URL(url)
-        u.protocol == "https" && u.host == "github.com" && u.path.startsWith(TRUSTED_PATH)
+        u.protocol == "https" && u.host == "github.com" && TRUSTED_PATH.containsMatchIn(u.path)
     } catch (e: Exception) {
         false
     }
