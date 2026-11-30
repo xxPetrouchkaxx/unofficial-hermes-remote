@@ -27,8 +27,8 @@ android {
         applicationId "io.github.yuttan.hermesremote"
         minSdk 24
         targetSdk 36
-        versionCode 19
-        versionName "2.4.2"
+        versionCode 20
+        versionName "2.5.0"
         buildConfigField "String", "DEFAULT_URL", "\"${hermesUrl}\""
     }
 

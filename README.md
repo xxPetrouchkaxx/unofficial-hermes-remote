@@ -91,6 +91,7 @@ The launcher icon is generated from the Hermes Agent artwork by `python tools/ma
 Chat shortcuts are sent as raw bytes through the IME fallback (`compositionend`) of the dashboard's xterm.js terminal (`assets/terminal-send.js`). A Hermes update that changes this part of the dashboard may break them.
 
 ## Changelog
+- 2.5.0: In-app updates from GitHub Releases: "Check for updates" in the gear screen, and an automatic check once a day (can be switched off). The download is checked against the published SHA-256 before Android's installer opens. Needs the "install unknown apps" permission; Android's Advanced Protection blocks that
 - 2.4.2: The session list in Chat's "Model & tools" panel no longer shows scheduled (cron) runs
 - 2.4.1: The terminal's scroll thumb can be dragged by touch again. Inserting Japanese (IME) text in the middle of the prompt, after moving the cursor with the keyboard's arrow keys, no longer scrambles the text
 - 2.4.0: The screen stays on while the Chat page is open and the server is reachable (it may sleep again on other pages or when the connection is lost)
