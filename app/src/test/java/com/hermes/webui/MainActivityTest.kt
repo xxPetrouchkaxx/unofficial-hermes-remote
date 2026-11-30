@@ -58,7 +58,7 @@ class MainActivityTest {
     @Test fun loadsSavedServer() {
         val c = launch()
         assertEquals(url, c.get().serverUrl)
-        assertEquals(url, c.get().findViewById<WebView>(R.id.webview).url)
+        assertEquals("$url/chat", c.get().findViewById<WebView>(R.id.webview).url)
         c.pause().stop().destroy()
     }
 
@@ -69,7 +69,7 @@ class MainActivityTest {
         val client = shadowOf(web).webViewClient
         fun flag() = a.window.attributes.flags and android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON != 0
         assertEquals(ConnectionState.CONNECTED, a.state)
-        assertFalse(flag())
+        assertTrue(flag())   // the app starts on Chat, so the screen is already kept on
         web.loadUrl("$url/chat")
         client.doUpdateVisitedHistory(web, "$url/chat", false)
         assertTrue(a.keepScreenOn)
@@ -151,7 +151,7 @@ class MainActivityTest {
         c.resume()
         idle()
         assertEquals("https://pc.tail1.ts.net", a.serverUrl)
-        assertEquals("https://pc.tail1.ts.net", a.findViewById<WebView>(R.id.webview).url)
+        assertEquals("https://pc.tail1.ts.net/chat", a.findViewById<WebView>(R.id.webview).url)
         c.pause().stop().destroy()
     }
 

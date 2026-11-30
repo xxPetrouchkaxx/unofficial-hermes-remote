@@ -26,7 +26,7 @@
 引き換えに、Android 専用で、Play ストアではなく APK で入れる非公式アプリです。ダッシュボードの作りに依存するので、Hermes の更新でショートカットが動かなくなることがあります。「ブラウザ」の列はダッシュボード自体の動きの説明で（アプリは同じページを表示しています）、すべての行をすべてのブラウザで確かめたわけではありません。
 
 ## できること
-- ダッシュボードを全画面で表示（チャット画面＝Hermes TUI もそのまま使える）
+- ダッシュボードを全画面で表示。起動するとチャット画面（Hermes TUI）が開く。過去のセッションは、セッション画面の「Resume in Chat」か、チャットの「Model & tools」から開ける
 - 下部バーの ↑ ↓ Enter と、キーボードボタンで開くショートカットパネル
   - キー: Esc / Esc×2 / Ctrl+C / Tab / Shift+Tab / Alt+Enter / ← → / Home / End / PgUp / PgDn / Ctrl+U・K・W・O・T・R・L・X
   - コマンド: /new /stop /retry /undo /model /compress /usage /status /sessions /help（入力欄に入るだけ。Enterで実行）

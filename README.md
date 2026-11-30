@@ -27,7 +27,7 @@ It is the same dashboard, and nothing extra is installed on your computer. The a
 Trade-offs: Android only, installed from an APK (not the Play Store), unofficial, and it depends on how the dashboard is built, so a Hermes update can break a shortcut. The "browser" column describes the dashboard's own behaviour (the app shows the same page); not every row was re-tested in every browser.
 
 ## Features
-- The dashboard in full screen, including the Chat tab (the real Hermes TUI)
+- The dashboard in full screen, opening on the Chat tab (the real Hermes TUI). Past sessions: Sessions page → "Resume in Chat", or the "Model & tools" panel in Chat
 - Up / Down / Enter buttons in the bottom bar, plus a shortcut panel (keyboard button) for keys a phone keyboard cannot type
   - Keys: Esc / Esc×2 / Ctrl+C / Tab / Shift+Tab / Alt+Enter / ← → / Home / End / PgUp / PgDn / Ctrl+U, K, W, O, T, R, L, X
   - Commands: /new /stop /retry /undo /model /compress /usage /status /sessions /help (inserted into the input only; press Enter to run)

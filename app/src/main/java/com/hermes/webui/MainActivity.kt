@@ -81,7 +81,8 @@ class MainActivity : AppCompatActivity() {
     private fun loadServer() {
         pageLoading = true
         loadStartedAt = android.os.SystemClock.uptimeMillis()
-        webView.loadUrl(serverUrl)
+        // Start on Chat. If the dashboard has no embedded chat it redirects to its Sessions page by itself.
+        webView.loadUrl(serverUrl + ChatPage.START_PATH)
     }
 
     /**
